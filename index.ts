@@ -49,6 +49,19 @@ core.router.get("/curso", (req, res) => {
     res.status(404).json("curso não encontrado");
   }
 });
+core.router.get("/curso/:slug", (req, res) => {
+  const { slug } = req.params;
+
+  console.log({
+    slug
+  })
+  const curso = pegarCurso(slug);
+  if (curso) {
+    res.status(200).json(curso);
+  } else {
+    res.status(404).json("curso não encontrado");
+  }
+});
 
 core.router.get("/aulas", (req, res) => {
   const curso = req.query.get("curso");
@@ -61,6 +74,16 @@ core.router.get("/aulas", (req, res) => {
 });
 
 core.router.get("/aula", (req, res) => {
+  const curso = req.query.get("curso");
+  const slug = req.query.get("slug");
+  const aula = pegarAula(curso, slug);
+  if (aula) {
+    res.status(200).json(aula);
+  } else {
+    res.status(404).json("aula não encontrada");
+  }
+});
+core.router.get("/aula/:aula", (req, res) => {
   const curso = req.query.get("curso");
   const slug = req.query.get("slug");
   const aula = pegarAula(curso, slug);

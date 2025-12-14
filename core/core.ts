@@ -20,16 +20,19 @@ export class Core {
     const req = await customRequest(request);
     const res = customResponse(response);
 
-    const handler = this.router.find(req.method ?? "", req.pathname);
+    const matched = this.router.find(req.method ?? "", req.pathname);
+    if (!matched) return res.status(404).end("Não encontrada");
 
-    if (handler) {
-      handler(req, res);
-    } else {
-      res.status(404).end("Não encontrada");
-    }
+    const { route, params } = matched;
+    console.log({
+      matched, params
+    })
+    req.params = params;
+
+    await route(req, res)
   };
 
-init() {
+  init() {
     this.server.listen(3000, () => {
       console.log("Server Running on: http://localhost:3000");
     });
