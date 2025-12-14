@@ -10,14 +10,17 @@ import { customResponse } from "./http/custom-response.ts";
 import { logger } from "./middleware/logger.ts";
 import { bodyJson } from "./middleware/body-json.ts";
 import { RouteError } from "./utils/route-error.ts";
+import { Database } from "./database.ts";
 
 export class Core {
   router: Router;
   server: Server;
+  db: Database;
   constructor() {
     this.router = new Router();
     this.router.use([logger, bodyJson])
     this.server = createServer(this.handler);
+    this.db = new Database("./lms.sqlite");
   }
 
   handler = async (request: IncomingMessage, response: ServerResponse) => {
