@@ -1,5 +1,5 @@
 import { Core } from "./core/core.ts";
-
+import { RouteError } from "./core/utils/route-error.ts"
 import {
   criarCurso,
   criarAula,
@@ -43,52 +43,55 @@ core.router.get("/cursos", (req, res) => {
 core.router.get("/curso", (req, res) => {
   const slug = req.query.get("slug");
   const curso = pegarCurso(slug);
-  if (curso) {
-    res.status(200).json(curso);
-  } else {
-    res.status(404).json("curso não encontrado");
+
+  if (!curso) {
+    throw new RouteError(404, 'Curso não encontrado!')
   }
+
+  res.status(200).json(curso);
 });
 core.router.get("/curso/:slug", (req, res) => {
   const { slug } = req.params;
 
   const curso = pegarCurso(slug);
-  if (curso) {
-    res.status(200).json(curso);
-  } else {
-    res.status(404).json("curso não encontrado");
+
+  if (!curso) {
+    throw new RouteError(404, 'Curso não encontrado!')
   }
+  res.status(200).json(curso);
 });
 
 core.router.get("/aulas", (req, res) => {
   const curso = req.query.get("curso");
   const aulas = pegarAulas(curso);
-  if (aulas && aulas.length) {
-    res.status(200).json(aulas);
-  } else {
-    res.status(404).json("aulas não encontradas");
+
+  if (aulas?.length === 0) {
+    throw new RouteError(404, "Aulas não encontradas!")
   }
+  res.status(200).json(aulas);
 });
 
 core.router.get("/aula", (req, res) => {
   const curso = req.query.get("curso");
   const slug = req.query.get("slug");
   const aula = pegarAula(curso, slug);
-  if (aula) {
-    res.status(200).json(aula);
-  } else {
-    res.status(404).json("aula não encontrada");
+
+  if (!aula) {
+    throw new RouteError(404, "Aula não encontrada!")
   }
+
+  res.status(200).json(aula);
 });
 core.router.get("/aula/:aula", (req, res) => {
   const curso = req.query.get("curso");
   const slug = req.query.get("slug");
   const aula = pegarAula(curso, slug);
-  if (aula) {
-    res.status(200).json(aula);
-  } else {
-    res.status(404).json("aula não encontrada");
+
+  if (!aula) {
+    throw new RouteError(404, "Aula não encontrada!")
   }
+
+  res.status(200).json(aula);
 });
 
 core.router.get('/', (req, res) => {
