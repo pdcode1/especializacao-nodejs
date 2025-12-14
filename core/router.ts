@@ -1,7 +1,7 @@
 import type { CustomResponse } from "./http/custom-response.ts";
 import type { CustomRequest } from "./http/custom-request.ts";
 
-type Handler = (
+export type Handler = (
   req: CustomRequest,
   res: CustomResponse
 ) => Promise<void> | void;
