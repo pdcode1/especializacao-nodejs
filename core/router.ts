@@ -6,18 +6,42 @@ type Handler = (
   res: CustomResponse
 ) => Promise<void> | void;
 
+export type Middleware = (
+  req: CustomRequest,
+  res: CustomResponse
+) => Promise<void> | void;
+
+type Routes = {
+  [method: string]: {
+    [path: string]: {
+      handler: Handler;
+      middlewares: Middleware[];
+    }
+  }
+}
 export class Router {
-  routes = {
+  routes: Routes = {
     GET: {},
     POST: {},
+    PUT: {},
+    DELETE: {},
+    HEAD: {},
   };
-  get(route: string, handler: Handler) {
-    //@ts-ignore
-    this.routes["GET"][route] = handler;
+  middlewares: Middleware[] = [];
+  get(route: string, handler: Handler, middlewares: Middleware[] = []) {
+    this.routes["GET"][route] = { handler, middlewares };
   }
-  post(route: string, handler: Handler) {
-    //@ts-ignore
-    this.routes["POST"][route] = handler;
+  post(route: string, handler: Handler, middlewares: Middleware[] = []) {
+    this.routes["POST"][route] = { handler, middlewares }
+  }
+  put(route: string, handler: Handler, middlewares: Middleware[] = []) {
+    this.routes["PUT"][route] = { handler, middlewares }
+  }
+  delete(route: string, handler: Handler, middlewares: Middleware[] = []) {
+    this.routes["DELETE"][route] = { handler, middlewares }
+  }
+  head(route: string, handler: Handler, middlewares: Middleware[] = []) {
+    this.routes["HEAD"][route] = { handler, middlewares }
   }
   find(method: string, pathname: string) {
     //@ts-ignore
@@ -25,7 +49,7 @@ export class Router {
     if (!routesByMethod) return null;
 
     const matchedRoute = routesByMethod[pathname];
-    if (matchedRoute) return {route: matchedRoute, params: {}};
+    if (matchedRoute) return { route: matchedRoute, params: {} };
 
     const reqParts = pathname.split("/").filter(Boolean);
 
@@ -40,21 +64,22 @@ export class Router {
       for (let i = 0; i < reqParts.length; i++) {
         const segment = routeParts[i];
         const value = reqParts[i];
-        console.log({
-          segment, value
-        })
-        if (segment.startsWith(":")){
+        if (segment.startsWith(":")) {
           params[segment.slice(1)] = value;
-        } else if (segment !== value){
+        } else if (segment !== value) {
           ok = false;
           break;
         }
       }
-      if (ok){
-        return { route: routesByMethod[route], params}
+      if (ok) {
+        return { route: routesByMethod[route], params }
       }
     }
 
     return null
+  }
+
+  use(middlewares: Middleware[]){
+    this.middlewares.push(...middlewares)
   }
 }

@@ -52,9 +52,6 @@ core.router.get("/curso", (req, res) => {
 core.router.get("/curso/:slug", (req, res) => {
   const { slug } = req.params;
 
-  console.log({
-    slug
-  })
   const curso = pegarCurso(slug);
   if (curso) {
     res.status(200).json(curso);
