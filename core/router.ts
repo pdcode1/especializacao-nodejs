@@ -12,12 +12,15 @@ export class Router {
     POST: {},
   };
   get(route: string, handler: Handler) {
+    //@ts-ignore
     this.routes["GET"][route] = handler;
   }
   post(route: string, handler: Handler) {
+    //@ts-ignore
     this.routes["POST"][route] = handler;
   }
   find(method: string, route: string) {
+    //@ts-ignore
     return this.routes[method]?.[route] || null;
   }
 }

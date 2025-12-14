@@ -1,6 +1,6 @@
 import {
   createServer,
-  IncomingMessage,
+  type IncomingMessage,
   type ServerResponse,
   type Server,
 } from "node:http";
@@ -13,12 +13,12 @@ export class Core {
   server: Server;
   constructor() {
     this.router = new Router();
-    this.server = createServer();
+    this.server = createServer(this.handler);
   }
 
   handler = async (request: IncomingMessage, response: ServerResponse) => {
     const req = await customRequest(request);
-    const res = await customResponse(response);
+    const res = customResponse(response);
 
     const handler = this.router.find(req.method ?? "", req.pathname);
 
@@ -29,7 +29,7 @@ export class Core {
     }
   };
 
-  init() {
+init() {
     this.server.listen(3000, () => {
       console.log("Server Running on: http://localhost:3000");
     });

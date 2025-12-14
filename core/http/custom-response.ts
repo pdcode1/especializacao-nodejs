@@ -14,7 +14,7 @@ export function customResponse(response: ServerResponse) {
 
   res.json = (data) => {
     try {
-      res.setHeader("Content-Type", "application/json");
+      res.setHeader("Content-Type", "application/json;charset=utf-8");
       res.end(JSON.stringify(data));
     } catch (error) {
       res.status(500).end(`Error: ${error}`);

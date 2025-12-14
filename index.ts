@@ -1,4 +1,5 @@
-import { createServer } from "node:http";
+import { Core } from "./core/core.ts";
+
 import {
   criarCurso,
   criarAula,
@@ -7,7 +8,6 @@ import {
   pegarAulas,
   pegarAula,
 } from "./core/database.ts";
-import { Core } from "./core/core.ts";
 
 const core = new Core();
 
@@ -69,6 +69,10 @@ core.router.get("/aula", (req, res) => {
   } else {
     res.status(404).json("aula não encontrada");
   }
+});
+
+core.router.get('/', (req, res) => {
+  res.status(200).end('hello');
 });
 
 core.init();
