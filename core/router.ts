@@ -1,21 +1,15 @@
-import type { CustomResponse } from "./http/custom-response.ts";
-import type { CustomRequest } from "./http/custom-request.ts";
+import type { CustomResponse } from './http/custom-response.ts'
+import type { CustomRequest } from './http/custom-request.ts'
 
-export type Handler = (
-  req: CustomRequest,
-  res: CustomResponse
-) => Promise<void> | void;
+export type Handler = (req: CustomRequest, res: CustomResponse) => Promise<void> | void
 
-export type Middleware = (
-  req: CustomRequest,
-  res: CustomResponse
-) => Promise<void> | void;
+export type Middleware = (req: CustomRequest, res: CustomResponse) => Promise<void> | void
 
 type Routes = {
   [method: string]: {
     [path: string]: {
-      handler: Handler;
-      middlewares: Middleware[];
+      handler: Handler
+      middlewares: Middleware[]
     }
   }
 }
@@ -26,49 +20,48 @@ export class Router {
     PUT: {},
     DELETE: {},
     HEAD: {},
-  };
-  middlewares: Middleware[] = [];
+  }
+  middlewares: Middleware[] = []
   get(route: string, handler: Handler, middlewares: Middleware[] = []) {
-    this.routes["GET"][route] = { handler, middlewares };
+    this.routes['GET'][route] = { handler, middlewares }
   }
   post(route: string, handler: Handler, middlewares: Middleware[] = []) {
-    this.routes["POST"][route] = { handler, middlewares }
+    this.routes['POST'][route] = { handler, middlewares }
   }
   put(route: string, handler: Handler, middlewares: Middleware[] = []) {
-    this.routes["PUT"][route] = { handler, middlewares }
+    this.routes['PUT'][route] = { handler, middlewares }
   }
   delete(route: string, handler: Handler, middlewares: Middleware[] = []) {
-    this.routes["DELETE"][route] = { handler, middlewares }
+    this.routes['DELETE'][route] = { handler, middlewares }
   }
   head(route: string, handler: Handler, middlewares: Middleware[] = []) {
-    this.routes["HEAD"][route] = { handler, middlewares }
+    this.routes['HEAD'][route] = { handler, middlewares }
   }
   find(method: string, pathname: string) {
-    //@ts-ignore
-    const routesByMethod = this.routes[method];
-    if (!routesByMethod) return null;
+    const routesByMethod = this.routes[method]
+    if (!routesByMethod) return null
 
-    const matchedRoute = routesByMethod[pathname];
-    if (matchedRoute) return { route: matchedRoute, params: {} };
+    const matchedRoute = routesByMethod[pathname]
+    if (matchedRoute) return { route: matchedRoute, params: {} }
 
-    const reqParts = pathname.split("/").filter(Boolean);
+    const reqParts = pathname.split('/').filter(Boolean)
 
     for (const route of Object.keys(routesByMethod)) {
       if (!route.includes(':')) continue
-      const routeParts = route.split("/").filter(Boolean);
-      if (reqParts.length !== routeParts.length) continue;
-      if (reqParts[0] !== routeParts[0]) continue;
+      const routeParts = route.split('/').filter(Boolean)
+      if (reqParts.length !== routeParts.length) continue
+      if (reqParts[0] !== routeParts[0]) continue
 
-      const params: Record<string, string> = {};
-      let ok = true;
+      const params: Record<string, string> = {}
+      let ok = true
       for (let i = 0; i < reqParts.length; i++) {
-        const segment = routeParts[i];
-        const value = reqParts[i];
-        if (segment.startsWith(":")) {
-          params[segment.slice(1)] = value;
+        const segment = routeParts[i]
+        const value = reqParts[i]
+        if (segment.startsWith(':')) {
+          params[segment.slice(1)] = value
         } else if (segment !== value) {
-          ok = false;
-          break;
+          ok = false
+          break
         }
       }
       if (ok) {
@@ -79,7 +72,7 @@ export class Router {
     return null
   }
 
-  use(middlewares: Middleware[]){
+  use(middlewares: Middleware[]) {
     this.middlewares.push(...middlewares)
   }
 }

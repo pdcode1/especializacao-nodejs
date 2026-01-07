@@ -1,32 +1,32 @@
-import type { Core } from '../core.ts';
-import type { Handler } from '../router.ts';
+import type { Core } from '../core.ts'
+import type { Handler } from '../router.ts'
 
 export abstract class CoreProvider {
-  core: Core;
-  router: Core['router'];
-  db: Core['db'];
+  core: Core
+  router: Core['router']
+  db: Core['db']
   constructor(core: Core) {
-    this.core = core;
-    this.router = core.router;
-    this.db = core.db;
+    this.core = core
+    this.router = core.router
+    this.db = core.db
   }
 }
 
 export abstract class Api extends CoreProvider {
-  handlers: Record<string, Handler> = {};
+  handlers: Record<string, Handler> = {}
   /** Utlize para criar as tabelas */
   tables() {}
   /** Registre as rotas da API aqui */
   routes() {}
   init() {
-    this.tables();
-    this.routes();
+    this.tables()
+    this.routes()
   }
 }
 
 export abstract class Query {
-  db: Core['db'];
+  db: Core['db']
   constructor(db: Core['db']) {
-    this.db = db;
+    this.db = db
   }
 }

@@ -23,4 +23,4 @@ CREATE TABLE IF NOT EXISTS "sessions" (
 ) WITHOUT ROWID, STRICT;
 
 CREATE INDEX IF NOT EXISTS "idx_session_user" ON "sessions" ("user_id");
-`;
+`

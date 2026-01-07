@@ -1,5 +1,4 @@
-import { DatabaseSync, type StatementSync } from "node:sqlite";
-
+import { DatabaseSync, type StatementSync } from 'node:sqlite'
 
 export class Database extends DatabaseSync {
   queries: Record<string, StatementSync> = {}
@@ -13,16 +12,15 @@ export class Database extends DatabaseSync {
     PRAGMA cache_size = 2000;
     PRAGMA busy_timeout = 5000;
     PRAGMA temp_store = MEMORY;
-  `);
+  `)
   }
 
-  query(sql: string){
-
+  query(sql: string) {
     console.log(this.queries)
     if (!this.queries[sql]) {
-      this.queries[sql] = this.prepare(sql);
+      this.queries[sql] = this.prepare(sql)
     }
 
-    return this.queries[sql];
+    return this.queries[sql]
   }
 }

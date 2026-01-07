@@ -72,4 +72,4 @@ FROM "lessons" AS "cl"
 JOIN "lessons" AS "l" ON "l"."course_id" = "cl"."course_id" AND "l"."order"
 BETWEEN "cl"."order" - 1 AND "cl"."order" + 1
 ORDER BY "l"."order";
-`;
+`
